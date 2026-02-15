@@ -1,0 +1,67 @@
+@use "@/styles/config/variables.scss" as *;
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: $color-bg;
+  color: $color-text;
+  font-family: $font-family-base;
+  overflow: hidden;
+
+  &__container {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  &__content {
+    max-width: 56rem;
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    font-family: $font-family-header-text;
+    font-size: 5rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 0.625rem rgba(255, 255, 255, 0);
+    animation: glow 3s ease-in-out infinite alternate;
+
+    @media (max-width: 48rem) {
+      font-size: 2.5rem;
+    }
+  }
+
+  &__line {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(var(--i) * 0.25s);
+  }
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    filter: blur(0.625rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 0.625rem rgba(255, 255, 255, 0);
+  }
+  to {
+    text-shadow: 0 0 1.875rem rgba(255, 255, 255, 0.6);
+  }
+}
