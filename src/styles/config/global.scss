@@ -1,0 +1,31 @@
+@use "@/styles/config/variables.scss" as *;
+
+body {
+  font-family: $font-family-base;
+  color: $color-text;
+  background: $color-bg;
+  margin-top: 5vh;
+  overflow-x: hidden;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+body::-webkit-scrollbar {
+  width: 0.375rem;
+}
+
+body::-webkit-scrollbar-track {
+  background: $color-bg;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: $color-text;
+}
+
+/* Smooth transitions */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}

@@ -1,0 +1,28 @@
+@use "@/styles/config/variables.scss" as *;
+
+.button {
+  display: inline-flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  padding: 1vh 2vw;
+  font-size: 2rem;
+  color: $color-text;
+  border: 0.0625rem solid $color-text;
+  border-radius: 0.25rem;
+  background: $color-bg;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 0;
+
+  background-image: linear-gradient(to right, $color-text 50%, $color-bg 50%);
+  background-size: 200% 100%;
+  background-position: right bottom;
+  transition: all 0.4s ease;
+
+  &:hover {
+    color: $color-bg;
+    background-position: left bottom;
+  }
+}
